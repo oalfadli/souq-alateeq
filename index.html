@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السوق العتيق | سوق المدينة المركزي للتمور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F5F1EA;
+      --bg-card: #FAF8F4;
+      --bg-panel: #F0ECE3;
+      --brown-dark: #2C1810;
+      --brown-mid: #4A2C1D;
+      --brown-accent: #7A4928;
+      --gold: #C89B54;
+      --gold-light: #E8D5B0;
+      --green-heritage: #2F4F32;
+      --green-soft: #E6EFE7;
+      --text-main: #241711;
+      --text-muted: #66584E;
+      --border-soft: #D9D0C1;
+      --border-strong: #B8AD9B;
+      --shadow-sm: 0 4px 16px rgba(44, 24, 16, 0.06);
+      --shadow-md: 0 14px 34px rgba(44, 24, 16, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+
+    /* شريط حالة السوق اليوم */
+    .live-status-bar {
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .live-status-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #2E8B57;
+      box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.18);
+    }
+
+    .pulse-dot.closed {
+      background-color: #9E3A2B;
+      box-shadow: 0 0 0 4px rgba(158, 58, 43, 0.18);
+    }
+
+    .live-meta-items {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* الشريط العلوي */
+    header.site-header {
+      background-color: var(--brown-dark);
+      color: #FFFDF9;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      padding-block: 8px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFDF9;
+    }
+
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background-color: var(--green-heritage);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav.main-nav a {
+      color: #F7EFE2;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 6px 3px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+    }
+
+    .header-cta {
+      background-color: var(--gold);
+      color: var(--brown-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .header-cta:hover {
+      background-color: var(--gold-light);
+    }
+
+    /* شريط الزخرفة التراثي */
+    .heritage-strip {
+      height: 12px;
+      width: 100%;
+      background-color: var(--green-heritage);
+      background-image: radial-gradient(circle at 12px 6px, var(--gold) 2.5px, transparent 3px);
+      background-size: 24px 12px;
+      border-bottom: 1px solid rgba(200, 155, 84, 0.45);
+    }
+
+    /* 1. الواجهة الترحيبية */
+    .hero-section {
+      padding-block: 36px 44px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background-color: var(--brown-mid);
+      background-image:
+        linear-gradient(180deg, rgba(28, 15, 9, 0.42) 0%, rgba(28, 15, 9, 0.66) 100%),
+        url('c.jpg');
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-medallion {
+      background: rgba(250, 247, 240, 0.96);
+      color: var(--brown-dark);
+      max-width: 580px;
+      width: 100%;
+      padding: 34px 28px;
+      border-radius: 18px;
+      box-shadow: 0 16px 38px rgba(20, 10, 5, 0.28);
+      border: 1.5px solid var(--gold);
+    }
+
+    .hero-logo-top {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.2vw, 40px);
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #F4F1EA;
+      border: 1px solid var(--border-soft);
+      padding: 8px 18px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .availability-pill strong {
+      font-size: 20px;
+      color: var(--green-heritage);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--brown-dark);
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brown-mid);
+    }
+
+    .btn-secondary {
+      background-color: #FFF;
+      color: var(--brown-dark);
+      border: 1.5px solid var(--brown-dark);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-panel);
+    }
+
+    /* الأقسام العامة */
+    section.page-section {
+      padding-block: 44px;
+    }
+
+    .section-heading {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: block;
+      border: 1px solid var(--border-soft);
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--green-soft);
+      color: var(--green-heritage);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .step-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    /* معرض جولة داخل السوق */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .gallery-thumb {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: 0.2s;
+      text-align: right;
+    }
+
+    .gallery-thumb:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    /* قسم الخريطة المعمارية */
+    .map-top-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .map-main-title {
+      font-size: clamp(26px, 3.5vw, 34px);
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1.25;
+    }
+
+    .map-sub-stats {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .zone-tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .zone-tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .zone-tab-btn.active {
+      color: var(--brown-dark);
+      border-bottom-color: var(--brown-dark);
+    }
+
+    .map-controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #E8E2D5;
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .view-toggle button.active {
+      background: var(--brown-dark);
+      color: #FFF;
+    }
+
+    .price-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      cursor: pointer;
+    }
+
+    .price-toggle-btn.active {
+      background: var(--brown-dark);
+      color: #FFF;
+      border-color: var(--brown-dark);
+    }
+
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 325px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .unit-sidebar {
+      background-color: #F4F1EA;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-unit-type {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .sidebar-unit-number {
+      text-align: center;
+      font-size: 58px;
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-status-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-status {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 1px solid #96B8A3;
+      background-color: #E7F2EC;
+      color: var(--green-heritage);
+    }
+
+    .sidebar-status.busy {
+      border-color: #D4A198;
+      background-color: #F8E8E5;
+      color: #8F2D1E;
+    }
+
+    .sidebar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 11px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14.5px;
+    }
+
+    .sidebar-row-label {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .sidebar-row-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--brown-dark);
+    }
+
+    .sidebar-row-sub {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green-heritage);
+    }
+
+    .sidebar-cta {
+      width: 100%;
+      margin-top: 14px;
+      background-color: var(--brown-dark);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sidebar-cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sidebar-mini-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-ghost-sm {
+      background: #FFF;
+      color: var(--brown-dark);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-ghost-sm:hover {
+      background: var(--bg-panel);
+    }
+
+    .architectural-board {
+      background-color: #ECE7DC;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zoom-controls {
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      background: #FFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 15;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zoom-controls button {
+      background: #FFF;
+      border: none;
+      border-bottom: 1px solid #EEE;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      cursor: pointer;
+    }
+
+    .zoom-controls button:last-child {
+      border-bottom: none;
+    }
+
+    .floorplan-canvas {
+      min-width: 820px;
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      padding-left: 52px;
+    }
+
+    .building-shell {
+      border: 2px solid #9E9484;
+      background-color: #F4F1EA;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .fp-top-section {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: start;
+    }
+
+    .fp-top-shops {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 3px;
+    }
+
+    .fp-corner-box {
+      border: 1px solid var(--border-strong);
+      background: #E9E3D7;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    .fp-middle-section {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .fp-side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fp-center-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fp-islands-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .fp-island-box {
+      border: 1.5px solid #B5AA98;
+      background: #EFECE4;
+      padding: 5px;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fp-island-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+    }
+
+    .fp-kiosk-corridor {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      padding-block: 4px;
+      align-items: center;
+    }
+
+    .fp-bottom-section {
+      display: grid;
+      grid-template-columns: 74px 1.25fr 0.75fr;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: stretch;
+    }
+
+    .fp-bottom-shops {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 3px;
+      align-items: end;
+    }
+
+    .fp-auction-hall {
+      border: 1.5px solid #B5AA98;
+      background: #EAE5DA;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .auction-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 6px solid #D3CBB9;
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-block: 4px;
+    }
+
+    .fp-external-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      width: 100%;
+    }
+
+    .shop-tile {
+      background-color: #FAF8F3;
+      border: 1.5px solid #594A3E;
+      border-radius: 3px;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 2px 1px;
+      transition: 0.15s;
+      position: relative;
+    }
+
+    .shop-tile .tile-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      line-height: 1.15;
+    }
+
+    .shop-tile .tile-price {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--green-heritage);
+      display: none;
+      line-height: 1.1;
+    }
+
+    .show-prices .shop-tile .tile-price {
+      display: block;
+    }
+
+    .shop-tile.kiosk-tile {
+      min-height: 28px;
+      border-radius: 4px;
+      background-color: #F4EFE4;
+    }
+
+    .shop-tile.unavailable {
+      background-color: #D6CFC2;
+      border-color: #8C8275;
+    }
+
+    .shop-tile.unavailable .tile-num {
+      color: #6B6257;
+    }
+
+    .shop-tile.dimmed {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .shop-tile:hover {
+      transform: scale(1.12);
+      z-index: 10;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .shop-tile.selected {
+      background-color: var(--brown-dark);
+      border-color: var(--brown-dark);
+      transform: scale(1.1);
+      z-index: 11;
+    }
+
+    .shop-tile.selected .tile-num,
+    .shop-tile.selected .tile-price {
+      color: #FFF;
+    }
+
+    .south-entrance-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .entrance-badge {
+      border: 1.5px solid var(--border-strong);
+      background: #FAF8F3;
+      padding: 4px 16px;
+      border-radius: 5px;
+    }
+
+    .map-footer-legend {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .box-avail {
+      width: 14px;
+      height: 14px;
+      background: #FAF8F3;
+      border: 1.5px solid #594A3E;
+      border-radius: 3px;
+    }
+
+    .box-busy {
+      width: 14px;
+      height: 14px;
+      background: #D6CFC2;
+      border: 1.5px solid #8C8275;
+      border-radius: 3px;
+    }
+
+    .list-view-panel {
+      display: none;
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .list-view-panel.active {
+      display: block;
+    }
+
+    .units-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .units-table th,
+    .units-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #EEE7DA;
+      text-align: right;
+    }
+
+    .units-table th {
+      background: #F4F1EA;
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    /* قسم التواصل وخريطة جوجل الحية */
+    .location-hours-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hours-details-side {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hours-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-heritage);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hours-details-side h3 {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+
+    .hours-list {
+      list-style: none;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .hours-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 14.5px;
+    }
+
+    .hours-day {
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    .hours-time {
+      font-weight: 700;
+      color: var(--green-heritage);
+      background: var(--green-soft);
+      padding: 3px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
+    .contact-strip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-row a {
+      color: var(--brown-dark);
+      font-weight: 800;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .location-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-embed-side {
+      position: relative;
+      min-height: 440px;
+      background: #E5DFD3;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .map-embed-side iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      border: 0;
+      display: block;
+    }
+
+    .map-pin-banner {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      background: rgba(44, 24, 16, 0.94);
+      color: #FFFDF9;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .map-pin-banner a {
+      background: var(--gold);
+      color: var(--brown-dark);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* الفوتر */
+    footer.site-footer {
+      background-color: var(--brown-dark);
+      color: #F4ECE0;
+      padding-block: 38px 28px;
+      margin-top: 32px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      font-size: 13px;
+      color: #CBBBA5;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 12, 7, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 26px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .lightbox-card {
+      max-width: 780px;
+      padding: 18px;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #1A0E08;
+      display: block;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: #E8E1D3;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #C8B9A3;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .whatsapp-submit-btn {
+      width: 100%;
+      background-color: #1F7A4C;
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .whatsapp-submit-btn:hover {
+      background-color: #175E3A;
+    }
+
+    .notice-box {
+      background: var(--green-soft);
+      border: 1px solid #9EC4AF;
+      color: var(--green-heritage);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1080px) {
+      .cards-4,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .map-workspace,
+      .cards-3,
+      .location-hours-card {
+        grid-template-columns: 1fr;
+      }
+
+      .map-embed-side {
+        border-right: none;
+        border-top: 1px solid var(--border-soft);
+        min-height: 360px;
+      }
+
+      .map-embed-side iframe {
+        min-height: 360px;
+      }
+
+      nav.main-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cards-4,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط حالة السوق اليوم -->
+  <div class="live-status-bar">
+    <div class="container live-status-inner">
+      <div class="status-indicator">
+        <span id="marketDot" class="pulse-dot"></span>
+        <span id="marketStatusText">السوق مفتوح الآن – يستقبل الزوار والتجار</span>
+      </div>
+      <div class="live-meta-items">
+        <span>ساعات العمل: 08:00 ص – 12:00 ليلاً</span>
+        <span>•</span>
+        <span>المزاد الصباحي: يومياً</span>
+        <span>•</span>
+        <span><strong id="barAvailCount">0</strong> وحدة متاحة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-box">
+        <img src="lg.jpeg" alt="شعار السوق العتيق" class="brand-logo-img" />
+        <div>
+          <span class="brand-name">السوق العتيق</span>
+          <span class="brand-sub">سوق المدينة المركزي للتمور</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#news-section">أخبار السوق</a>
+        <a href="#events-section">فعالياتنا</a>
+        <a href="#dates-guide">دليل التمور</a>
+        <a href="#map-section">الخريطة</a>
+        <a href="#rental-steps">خطوات الاستئجار</a>
+        <a href="#contact-section">التواصل</a>
+      </nav>
+
+      <a href="#map-section" class="header-cta">تصفّح الخريطة</a>
+    </div>
+  </header>
+
+  <div class="heritage-strip"></div>
+
+  <main id="top">
+    <!-- 1. الواجهة الترحيبية -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-medallion">
+            <img src="lg.jpeg" alt="شعار السوق العتيق" class="hero-logo-top" />
+            <h1 class="hero-title">مكانك في السوق العتيق</h1>
+            <p class="hero-desc">
+              محلات وأكشاك ومستودعات داخلية وخارجية للإيجار السنوي للمزارع والتجار، إلى جانب أخبار السوق والفعاليات الموسمية وتجربة التسوق للزوار.
+            </p>
+
+            <div class="availability-pill">
+              <span class="box-avail"></span>
+              <span><strong id="availHeroCount">0</strong> وحدة متاحة من <span id="totalHeroCount">0</span></span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#map-section" class="btn-primary">تصفّح الخريطة ←</a>
+              <a href="#contact-section" class="btn-secondary">التواصل والموقع</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="heritage-strip"></div>
+
+    <!-- 2. أخبار السوق -->
+    <section id="news-section" class="page-section">
+      <div class="container">
+        <h2 class="section-heading">أخبار السوق</h2>
+        <p class="section-desc">آخر المستجدات وإعلانات التأجير وحركة المزادات والمحاصيل في السوق العتيق.</p>
+
+        <div class="cards-3">
+          <div class="info-card">
+            <div>
+              <span class="card-tag">إعلان تأجير</span>
+              <h3>فتح باب طلبات الاستئجار للموسم الجديد</h3>
+              <p>إتاحة المحلات والأكشاك والوحدات الخارجية أمام أصحاب المزارع والتجار ومتاجر التمور عبر الخريطة التفاعلية.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="card-tag">حركة السوق</span>
+              <h3>انتظام المزادات الصباحية واستقبال المحاصيل</h3>
+              <p>استقبال يومي مستمر لمحاصيل التمور لتلبية احتياجات الجملة والتجزئة والزوار في أجواء منظمة.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="card-tag">تطوير الخدمات</span>
+              <h3>تحديث مسارات الحركة وخدمات الزوار</h3>
+              <p>تنظيم الممرات الداخلية ولوحات الإرشاد ومناطق الضيافة لتسهيل وصول المتسوقين والعائلات والتجار.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. فعالياتنا + معرض جولة داخل السوق -->
+    <section id="events-section" class="page-section" style="padding-top: 10px;">
+      <div class="container">
+        <h2 class="section-heading">فعالياتنا</h2>
+        <p class="section-desc">فعاليات وأنشطة موسمية وأسبوعية تجمع بين أصالة التمور وتجربة التسوق والضيافة داخل السوق.</p>
+
+        <div class="cards-3">
+          <div class="info-card">
+            <div>
+              <img src="TT.JPEG" alt="معرض وتذوّق أصناف التمور" onclick="openLightbox('TT.JPEG', 'معرض وتذوّق أصناف التمور')" style="cursor:pointer;" />
+              <h3>معرض وتذوّق أصناف التمور</h3>
+              <p>فعالية أسبوعية للزوار للتعرف على أجود أصناف تمور المدينة المنورة وطرق حفظها وتقديمها مباشرة من العارضين.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <img src="AA.JPEG" alt="ملتقى المزارع والتجار" onclick="openLightbox('AA.JPEG', 'ملتقى المزارع والتجار')" style="cursor:pointer;" />
+              <h3>ملتقى المزارع والتجار</h3>
+              <p>لقاءات موسمية لتبادل الخبرات وعرض الأصناف المميزة وتسهيل التواصل المباشر بين المنتجين والتجار.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <img src="DD.JPEG" alt="جولات الضيافة للزوار والعائلات" onclick="openLightbox('DD.JPEG', 'جولات الضيافة للزوار والعائلات')" style="cursor:pointer;" />
+              <h3>جولات الضيافة للزوار والعائلات</h3>
+              <p>تجربة تسوق وضيافة متكاملة تبرز طابع السوق العتيق وتمنح الزوار جولة مريحة في الممرات الداخلية.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- معرض جولة داخل السوق -->
+        <div class="gallery-grid">
+         <button type="button" class="gallery-thumb" onclick="openLightbox('c.png', 'المدخل الرئيسي لسوق المدينة المركزي للتمور')">
+  <img src="c.png" alt="المدخل الرئيسي لسوق المدينة المركزي للتمور" />
+  <div class="gallery-caption">المدخل الرئيسي للسوق</div>
+</button>
+
+<button type="button" class="gallery-thumb" onclick="openLightbox('b.png', 'ممر السوق العتيق ومنصات العرض')">
+  <img src="b.png" alt="ممر السوق العتيق ومنصات العرض" />
+  <div class="gallery-caption">ممر السوق ومنصات العرض</div>
+</button>
+
+<button type="button" class="gallery-thumb" onclick="openLightbox('d.png', 'عرض محاصيل التمور الموسمية')">
+  <img src="d.png" alt="عرض محاصيل التمور الموسمية" />
+  <div class="gallery-caption">محاصيل التمور الموسمية</div>
+</button>
+
+<button type="button" class="gallery-thumb" onclick="openLightbox('a.png', 'تنوع أصناف التمور الفاخرة')">
+  <img src="a.png" alt="تنوع أصناف التمور الفاخرة" />
+  <div class="gallery-caption">أصناف التمور الفاخرة</div>
+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- دليل التمور في السوق (لإثراء تجربة الزوار) -->
+    <section id="dates-guide" class="page-section" style="padding-top: 10px;">
+      <div class="container">
+        <h2 class="section-heading">دليل تمور المدينة في السوق</h2>
+        <p class="section-desc">تعرف على أبرز الأصناف المتوفرة لدى تجار ومزارع السوق العتيق للزوار والمتسوقين.</p>
+
+        <div class="cards-4">
+          <div class="info-card">
+            <div>
+              <span class="card-tag">الأشهر</span>
+              <h3>عجوة المدينة</h3>
+              <p>قوامها طري ومميز بلونها الداكن، وتحظى بإقبال واسع من الزوار والهدايا طوال العام.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="card-tag">فاخر</span>
+              <h3>تمر الصفاوي</h3>
+              <p>حبة متماسكة ولون أسود لامع وطعم غني، ويُعد من الأصناف المفضلة للتخزين والضيافة.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="card-tag">موسمي</span>
+              <h3>تمر العنبرة</h3>
+              <p>يتميز بكبر حجم حبته وطراوته وحلاوته المتوازنة، ويزداد الطلب عليه في المواسم.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="card-tag">تراثي</span>
+              <h3>تمر المبروم</h3>
+              <p>حبته طولية رفيعة ومذاقه مميز، مطلوب بقوة لدى المتسوقين الباحثين عن الأصناف المدينية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="heritage-strip"></div>
+
+    <!-- 4. الخريطة التفاعلية -->
+    <section id="map-section" class="page-section">
+      <div class="container">
+        <div class="map-top-header">
+          <div>
+            <h2 class="map-main-title">وحدات للتأجير</h2>
+            <p class="map-sub-stats"><span id="availSubCount">0</span> وحدة متاحة من <span id="totalSubCount">0</span></p>
+          </div>
+
+          <div class="zone-tabs">
+            <button type="button" class="zone-tab-btn active" data-zone-filter="all">الكل <span id="tabAllCount">0</span></button>
+            <button type="button" class="zone-tab-btn" data-zone-filter="main">المبنى الرئيسي <span id="tabMainCount">0</span></button>
+            <button type="button" class="zone-tab-btn" data-zone-filter="external">الوحدات الخارجية <span id="tabExtCount">0</span></button>
+          </div>
+
+          <div class="map-controls-bar">
+            <button type="button" id="togglePriceBtn" class="price-toggle-btn">
+              <span>الأسعار</span>
+            </button>
+
+            <div class="view-toggle">
+              <button type="button" id="btnMapView" class="active">خريطة</button>
+              <button type="button" id="btnListView">قائمة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-workspace">
+          <!-- البطاقة الجانبية اليمين -->
+          <aside class="unit-sidebar" id="unitSidebar">
+            <div>
+              <div id="sideType" class="sidebar-unit-type">محل في السوق الرئيسي</div>
+              <div id="sideNumber" class="sidebar-unit-number">65</div>
+              <div class="sidebar-status-wrap">
+                <span id="sideStatus" class="sidebar-status">متاح</span>
+              </div>
+
+              <div class="sidebar-row">
+                <span class="sidebar-row-label">الإيجار السنوي</span>
+                <span id="sidePrice" class="sidebar-row-val">30,000 ريال</span>
+              </div>
+
+              <div class="sidebar-row">
+                <span class="sidebar-row-label">المتوسط الشهري التقديري</span>
+                <span id="sideMonthly" class="sidebar-row-sub">2,500 ريال/شهر</span>
+              </div>
+
+              <div class="sidebar-row">
+                <span class="sidebar-row-label">المساحة</span>
+                <span id="sideArea" class="sidebar-row-val">24.6 م²</span>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" id="sideRentBtn" class="sidebar-cta">طلب الوحدة</button>
+
+              <div class="sidebar-mini-actions">
+                <button type="button" id="sideVisitBtn" class="btn-ghost-sm">حجز معاينة</button>
+                <button type="button" id="sideCopyLinkBtn" class="btn-ghost-sm">نسخ رابط الوحدة</button>
+              </div>
+
+              <div id="copyFeedback" style="font-size:12px;color:#2F4F32;font-weight:800;text-align:center;margin-top:6px;min-height:18px;"></div>
+
+              <button type="button" onclick="openTrackModal()" class="btn-secondary" style="width: 100%; margin-top: 6px;">متابعة طلب سابق</button>
+            </div>
+          </aside>
+
+          <!-- الخريطة الهندسية -->
+          <div id="mapBoardWrap" class="architectural-board">
+            <div class="zoom-controls">
+              <button type="button" onclick="changeZoom(0.1)" title="تكبير">+</button>
+              <button type="button" id="zoomLabel" onclick="resetZoom()">100%</button>
+              <button type="button" onclick="changeZoom(-0.1)" title="تصغير">−</button>
+            </div>
+
+            <div id="floorplanCanvas" class="floorplan-canvas">
+              <div class="building-shell">
+                <div class="fp-top-section">
+                  <div class="fp-corner-box">مستودع<br />غربي</div>
+                  <div id="fpTopRow" class="fp-top-shops"></div>
+                  <div class="fp-corner-box">دورة مياه<br />ومرافق</div>
+                </div>
+
+                <div class="fp-middle-section">
+                  <div id="fpRightWing" class="fp-side-column"></div>
+
+                  <div class="fp-center-blocks">
+                    <div class="fp-islands-pair">
+                      <div class="fp-island-box">
+                        <div id="islandTopRight1" class="fp-island-row"></div>
+                        <div id="islandTopRight2" class="fp-island-row"></div>
+                      </div>
+                      <div class="fp-island-box">
+                        <div id="islandTopLeft1" class="fp-island-row"></div>
+                        <div id="islandTopLeft2" class="fp-island-row"></div>
+                      </div>
+                    </div>
+
+                    <div id="fpKiosksRow" class="fp-kiosk-corridor"></div>
+
+                    <div class="fp-islands-pair">
+                      <div class="fp-island-box">
+                        <div id="islandBotRight1" class="fp-island-row"></div>
+                        <div id="islandBotRight2" class="fp-island-row"></div>
+                      </div>
+                      <div class="fp-island-box">
+                        <div id="islandBotLeft1" class="fp-island-row"></div>
+                        <div id="islandBotLeft2" class="fp-island-row"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="fpLeftWing" class="fp-side-column"></div>
+                </div>
+
+                <div class="fp-bottom-section">
+                  <div id="fpBottomCorner" class="fp-side-column"></div>
+                  <div id="fpBottomShops" class="fp-bottom-shops"></div>
+
+                  <div class="fp-auction-hall">
+                    <div style="font-size: 10px; font-weight: 800; color: var(--text-muted);">ساحة الحراج والمزاد</div>
+                    <div class="auction-ring">المصطبة</div>
+                    <div id="fpExternalRow" class="fp-external-strip"></div>
+                  </div>
+                </div>
+
+                <div class="south-entrance-bar">
+                  <span>✱</span>
+                  <span class="entrance-badge">المدخل الجنوبي</span>
+                  <span>✱</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-footer-legend">
+              <div class="legend-items">
+                <span class="legend-dot"><span class="box-avail"></span> باب مضاء: متاحة</span>
+                <span class="legend-dot"><span class="box-busy"></span> باب مغلق: غير متاحة</span>
+                <span>لوحة المحل: الإيجار السنوي بالألف ريال</span>
+              </div>
+              <span>اضغط على أي محل لعرض تفاصيله</span>
+            </div>
+          </div>
+
+          <!-- عرض القائمة -->
+          <div id="listBoardWrap" class="list-view-panel">
+            <table class="units-table">
+              <thead>
+                <tr>
+                  <th>رقم الوحدة</th>
+                  <th>الموقع</th>
+                  <th>المساحة</th>
+                  <th>الإيجار السنوي</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="unitsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. خطوات الاستئجار -->
+    <section id="rental-steps" class="page-section" style="padding-top: 10px;">
+      <div class="container">
+        <h2 class="section-heading">خطوات الاستئجار</h2>
+        <p class="section-desc">خطوات واضحة وسريعة لحجز وحدتك التجارية أو الكشك وإرسال طلبك مباشرة لإدارة التأجير.</p>
+
+        <div class="cards-3">
+          <div class="info-card">
+            <div>
+              <div class="step-badge">1</div>
+              <h3>اختر الوحدة من الخريطة</h3>
+              <p>استعرض أرقام المحلات في المبنى الرئيسي أو الوحدات الخارجية وتعرف على المساحة والإيجار السنوي.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div>
+              <div class="step-badge">2</div>
+              <h3>أرسل طلبك عبر الواتساب</h3>
+              <p>اضغط على زر «طلب الوحدة» وأدخل بياناتك ليتم تحويل الطلب مباشرة إلى واتساب الإدارة برقم متابعة.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div>
+              <div class="step-badge">3</div>
+              <h3>التواصل والمعاينة</h3>
+              <p>يتواصل معك فريق التأجير لتنسيق معاينة الوحدة على الطبيعة واستكمال إجراءات التعاقد.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="heritage-strip"></div>
+
+    <!-- 6. التواصل (ساعات العمل + رقم الهاتف + خريطة جوجل الحية) -->
+    <section id="contact-section" class="page-section">
+      <div class="container">
+        <h2 class="section-heading">التواصل</h2>
+        <p class="section-desc">أوقات العمل اليومية وبيانات التواصل المباشر مع موقع سوق المدينة المركزي للتمور على خريطة جوجل.</p>
+
+        <div class="location-hours-card">
+          <div class="hours-details-side">
+            <div>
+              <span class="hours-badge">سوق المدينة المركزي للتمور · المدينة المنورة</span>
+              <h3>أوقات العمل والتواصل</h3>
+
+              <ul class="hours-list">
+                <li>
+                  <span class="hours-day">أيام العمل</span>
+                  <span class="hours-time">يومياً طوال الأسبوع</span>
+                </li>
+                <li>
+                  <span class="hours-day">ساعات العمل</span>
+                  <span class="hours-time">08:00 صباحاً – 12:00 ليلاً</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="contact-strip">
+              <div class="contact-row">
+                <span><strong>رقم الهاتف والتأجير:</strong></span>
+                <a href="tel:+966558823095">0558823095</a>
+              </div>
+              <div class="contact-row">
+                <span><strong>واتساب الاستفسارات المباشر:</strong></span>
+                <a href="https://wa.me/966558823095" target="_blank" rel="noopener noreferrer">0558823095</a>
+              </div>
+              <div style="font-size: 13.5px; color: var(--text-muted); margin-top: 2px;">
+                العنوان: السوق العتيق – سوق المدينة المركزي للتمور، المدينة المنورة (24.4061362, 39.7014108).
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=24.4061362,39.7014108" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                ابدأ التوجيه في خرائط جوجل ←
+              </a>
+              <button type="button" onclick="openTrackModal()" class="btn-secondary">
+                متابعة طلبك
+              </button>
+            </div>
+          </div>
+
+          <div class="map-embed-side">
+            <iframe
+              title="خريطة موقع سوق المدينة المركزي للتمور"
+              src="https://maps.google.com/maps?q=24.4061362,39.7014108&hl=ar&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+            <div class="map-pin-banner">
+              <span><strong>السوق العتيق</strong> · سوق المدينة المركزي للتمور، المدينة المنورة</span>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=24.4061362,39.7014108" target="_blank" rel="noopener noreferrer">
+                الذهاب للموقع
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="lg.jpeg" alt="شعار السوق العتيق" class="brand-logo-img" />
+          <div>
+            <span class="brand-name">السوق العتيق</span>
+            <span class="brand-sub">سوق المدينة المركزي للتمور · المدينة المنورة</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <button type="button" onclick="openTrackModal()">تابع طلبك</button>
+          <a href="#news-section">أخبار السوق</a>
+          <a href="#events-section">فعالياتنا</a>
+          <a href="#map-section">الخريطة</a>
+          <a href="#contact-section">التواصل</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 السوق العتيق – سوق المدينة المركزي للتمور</span>
+        <span>هاتف الإدارة: 0558823095 · يومياً 08:00 ص – 12:00 ليلاً</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة طلب الوحدة -->
+  <div id="rentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>طلب استئجار وحدة</h3>
+        <button type="button" class="close-btn" onclick="closeModal('rentModal')">×</button>
+      </div>
+      <form id="rentForm">
+        <div class="form-group">
+          <label>الوحدة المختارة</label>
+          <input type="text" id="rentUnitDisplay" readonly style="background: #F2EDE4; font-weight: 800;" />
+        </div>
+        <div class="form-group">
+          <label>الاسم الكامل / اسم المنشأة</label>
+          <input type="text" id="reqName" placeholder="اكتب اسمك أو اسم المتجر" required />
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال</label>
+          <input type="tel" id="reqPhone" placeholder="05xxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label>نوع النشاط</label>
+          <select id="reqActivity">
+            <option>بيع وتجارة التمور</option>
+            <option>هدايا وتغليف التمور</option>
+            <option>كشك قهوة وضيافة</option>
+            <option>مستودع وتخزين</option>
+          </select>
+        </div>
+        <button type="submit" class="whatsapp-submit-btn">إرسال الطلب عبر واتساب الإدارة ←</button>
+      </form>
+      <div id="rentSuccessMsg" class="notice-box"></div>
+    </div>
+  </div>
+
+  <!-- نافذة متابعة الطلب -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>متابعة طلب الاستئجار</h3>
+        <button type="button" class="close-btn" onclick="closeModal('trackModal')">×</button>
+      </div>
+      <form id="trackForm">
+        <div class="form-group">
+          <label>رقم الطلب أو رقم الجوال</label>
+          <input type="text" id="trackInput" placeholder="مثال: REQ-4821 أو 05xxxxxxxx" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">بحث</button>
+      </form>
+      <div id="trackResultMsg" class="notice-box"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تكبير الصور -->
+  <div id="lightboxModal" class="modal-backdrop">
+    <div class="modal-card lightbox-card">
+      <div class="modal-head">
+        <h3 id="lightboxTitle">صورة من السوق العتيق</h3>
+        <button type="button" class="close-btn" onclick="closeModal('lightboxModal')">×</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_WHATSAPP = '966558823095';
+    const units = [];
+
+    function addUnit(id, zone, type, area, priceNum, available, container, isKiosk = false) {
+      units.push({
+        id: String(id),
+        zone,
+        type,
+        area,
+        priceNum,
+        monthlyNum: Math.round(priceNum / 12),
+        priceFormatted: priceNum.toLocaleString('en-US') + ' ريال',
+        monthlyFormatted: Math.round(priceNum / 12).toLocaleString('en-US') + ' ريال/شهر',
+        priceShort: Math.round(priceNum / 1000) + 'k',
+        available,
+        container,
+        isKiosk
+      });
+    }
+
+    // 1. الصف العلوي
+    const topNums = [142, 140, 138, 137, 136, 135, 134, 132, 131, 130, 129, 127, 126, 125, 124, 123];
+    topNums.forEach((n, idx) => addUnit(n, 'main', 'محل في السوق الرئيسي', '28.0 م²', 34000, idx !== 4, 'fpTopRow'));
+
+    // 2. الجناح الأيمن
+    ['143', '144', '145', '146', '146A'].forEach((n, idx) => addUnit(n, 'main', 'محل في السوق الرئيسي', '26.5 م²', 32000, idx !== 1, 'fpRightWing'));
+
+    // 3. الجناح الأيسر
+    ['114', '113', '112', '111', '111A'].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '26.5 م²', 32000, true, 'fpLeftWing'));
+
+    // 4. الجزر العلوية الداخلية
+    [91, 92, 93, 94, 95, 96, 97, 98].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandTopRight1'));
+    [86, 85, 84, 83, 82, 81, 80, 79].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, n !== 83, 'islandTopRight2'));
+    [101, 102, 103, 104, 105, 106, 107, 108].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandTopLeft1'));
+    [76, 75, 74, 73, 72, 71, 70, 69].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandTopLeft2'));
+
+    // 5. ممر الأكشاك الوسطي
+    ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8', 'K9'].forEach((k, idx) => addUnit(k, 'main', 'كشك في الممر الوسطي', '12.0 م²', 18000, idx !== 2, 'fpKiosksRow', true));
+
+    // 6. الجزر السفلية الداخلية
+    [35, 36, 37, 38, 39, 40, 41, 65].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandBotRight1'));
+    [28, 27, 26, 25, 24, 23, 22, 21].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, n !== 25, 'islandBotRight2'));
+    [50, 51, 52, 53, 54, 55, 56, 57].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandBotLeft1'));
+    [16, 15, 14, 13, 12, 11, 10, 9].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '24.6 م²', 30000, true, 'islandBotLeft2'));
+
+    // 7. الصف السفلي والزاوية
+    [90, 89, 88].forEach((n) => addUnit(n, 'main', 'محل في السوق الرئيسي', '25.0 م²', 31000, true, 'fpBottomCorner'));
+    [33, 32, 31, 30, 29, 20, 19, 18, 17, 67, 66].forEach((n, idx) => addUnit(n, 'main', 'محل في السوق الرئيسي', '27.0 م²', 33000, idx !== 6, 'fpBottomShops'));
+
+    // 8. الوحدات الخارجية
+    ['EXT-1', 'EXT-2', 'EXT-3', 'EXT-4'].forEach((n, idx) => addUnit(n, 'external', 'وحدة خارجية', '37.6 م²', 42000, idx !== 1, 'fpExternalRow'));
+
+    let selectedUnit = units.find((u) => u.id === '65') || units[0];
+    let currentZoneFilter = 'all';
+    let currentZoom = 1;
+
+    function updateMarketStatusBar() {
+      const hour = new Date().getHours();
+      const isOpen = hour >= 8 && hour < 24;
+      const dot = document.getElementById('marketDot');
+      const txt = document.getElementById('marketStatusText');
+      if (isOpen) {
+        dot.classList.remove('closed');
+        txt.textContent = 'السوق مفتوح الآن – يستقبل الزوار والتجار (08:00 ص – 12:00 ليلاً)';
+      } else {
+        dot.classList.add('closed');
+        txt.textContent = 'السوق مغلق حالياً – نرحب بكم يومياً من 08:00 صباحاً إلى 12:00 ليلاً';
+      }
+    }
+
+    function updateCounts() {
+      const total = units.length;
+      const avail = units.filter((u) => u.available).length;
+      const mainCount = units.filter((u) => u.zone === 'main').length;
+      const extCount = units.filter((u) => u.zone === 'external').length;
+
+      document.getElementById('availHeroCount').textContent = avail;
+      document.getElementById('totalHeroCount').textContent = total;
+      document.getElementById('availSubCount').textContent = avail;
+      document.getElementById('totalSubCount').textContent = total;
+      document.getElementById('barAvailCount').textContent = avail;
+      document.getElementById('tabAllCount').textContent = total;
+      document.getElementById('tabMainCount').textContent = mainCount;
+      document.getElementById('tabExtCount').textContent = extCount;
+    }
+
+    function renderMap() {
+      const containerIds = [
+        'fpTopRow', 'fpRightWing', 'fpLeftWing',
+        'islandTopRight1', 'islandTopRight2', 'islandTopLeft1', 'islandTopLeft2',
+        'fpKiosksRow',
+        'islandBotRight1', 'islandBotRight2', 'islandBotLeft1', 'islandBotLeft2',
+        'fpBottomCorner', 'fpBottomShops', 'fpExternalRow'
+      ];
+      containerIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
+
+      units.forEach((u) => {
+        const parent = document.getElementById(u.container);
+        if (!parent) return;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shop-tile ${u.isKiosk ? 'kiosk-tile' : ''} ${u.available ? '' : 'unavailable'} ${selectedUnit.id === u.id ? 'selected' : ''}`;
+
+        if (currentZoneFilter !== 'all' && u.zone !== currentZoneFilter) {
+          btn.classList.add('dimmed');
+        }
+
+        btn.innerHTML = `<span class="tile-num">${u.id}</span><span class="tile-price">${u.priceShort}</span>`;
+        btn.addEventListener('click', () => {
+          selectedUnit = u;
+          updateSidebar(u);
+          renderMap();
+          try {
+            history.replaceState(null, '', `#unit=${encodeURIComponent(u.id)}`);
+          } catch (err) {}
+        });
+
+        parent.appendChild(btn);
+      });
+
+      renderListTable();
+    }
+
+    function updateSidebar(u) {
+      document.getElementById('sideType').textContent = u.type;
+      document.getElementById('sideNumber').textContent = u.id;
+
+      const statusEl = document.getElementById('sideStatus');
+      statusEl.textContent = u.available ? 'متاح' : 'غير متاح';
+      statusEl.className = `sidebar-status ${u.available ? '' : 'busy'}`;
+
+      document.getElementById('sidePrice').textContent = u.priceFormatted;
+      document.getElementById('sideMonthly').textContent = u.monthlyFormatted;
+      document.getElementById('sideArea').textContent = u.area;
+
+      const rentBtn = document.getElementById('sideRentBtn');
+      const visitBtn = document.getElementById('sideVisitBtn');
+      rentBtn.disabled = !u.available;
+      visitBtn.disabled = !u.available;
+      rentBtn.textContent = u.available ? 'طلب الوحدة' : 'غير متاحة حالياً';
+      document.getElementById('copyFeedback').textContent = '';
+    }
+
+    function renderListTable() {
+      const tbody = document.getElementById('unitsTableBody');
+      const filtered = currentZoneFilter === 'all' ? units : units.filter((u) => u.zone === currentZoneFilter);
+      tbody.innerHTML = filtered.map((u) => `
+        <tr>
+          <td><strong>${u.id}</strong></td>
+          <td>${u.type}</td>
+          <td>${u.area}</td>
+          <td>${u.priceFormatted}</td>
+          <td>${u.available ? '<span style="color:#2F4F32;font-weight:800;">متاح</span>' : '<span style="color:#8F2D1E;font-weight:800;">غير متاح</span>'}</td>
+          <td>
+            <button type="button" class="btn-primary" style="padding:5px 12px;font-size:13px;" ${u.available ? '' : 'disabled'} onclick="openRentFor('${u.id}')">طلب</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openRentFor(id) {
+      const found = units.find((u) => u.id === id);
+      if (!found || !found.available) return;
+      selectedUnit = found;
+      updateSidebar(found);
+      document.getElementById('rentUnitDisplay').value = `${found.id} – ${found.type} (${found.area} · ${found.priceFormatted})`;
+      document.getElementById('rentSuccessMsg').style.display = 'none';
+      document.getElementById('rentModal').classList.add('open');
+    }
+
+    document.getElementById('sideVisitBtn').addEventListener('click', () => {
+      if (!selectedUnit.available) return;
+      const msg = `السلام عليكم، أرغب في حجز موعد لمعاينة الوحدة رقم *${selectedUnit.id}* (${selectedUnit.type} – ${selectedUnit.area}) في *السوق العتيق*.`;
+      window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('sideCopyLinkBtn').addEventListener('click', async () => {
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#unit=${encodeURIComponent(selectedUnit.id)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        document.getElementById('copyFeedback').textContent = `تم نسخ رابط الوحدة ${selectedUnit.id}`;
+      } catch (err) {
+        document.getElementById('copyFeedback').textContent = shareUrl;
+      }
+    });
+
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function changeZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.75, +(currentZoom + delta).toFixed(2)));
+      document.getElementById('floorplanCanvas').style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
+    }
+
+    function resetZoom() {
+      currentZoom = 1;
+      document.getElementById('floorplanCanvas').style.transform = 'scale(1)';
+      document.getElementById('zoomLabel').textContent = '100%';
+    }
+
+    document.querySelectorAll('[data-zone-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-zone-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentZoneFilter = btn.dataset.zoneFilter;
+        renderMap();
+      });
+    });
+
+    document.getElementById('togglePriceBtn').addEventListener('click', function () {
+      this.classList.toggle('active');
+      document.getElementById('mapBoardWrap').classList.toggle('show-prices');
+    });
+
+    document.getElementById('btnMapView').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('btnListView').classList.remove('active');
+      document.getElementById('mapBoardWrap').style.display = 'block';
+      document.getElementById('listBoardWrap').classList.remove('active');
+    });
+
+    document.getElementById('btnListView').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('btnMapView').classList.remove('active');
+      document.getElementById('mapBoardWrap').style.display = 'none';
+      document.getElementById('listBoardWrap').classList.add('active');
+    });
+
+    document.getElementById('sideRentBtn').addEventListener('click', () => openRentFor(selectedUnit.id));
+
+    document.getElementById('rentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reqName').value.trim();
+      const phone = document.getElementById('reqPhone').value.trim();
+      const activity = document.getElementById('reqActivity').value;
+      const code = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('souq_requests') || '[]');
+        saved.push({
+          code,
+          name,
+          phone,
+          activity,
+          unitId: selectedUnit.id,
+          unitType: selectedUnit.type,
+          price: selectedUnit.priceFormatted,
+          date: new Date().toLocaleDateString('ar-SA')
+        });
+        localStorage.setItem('souq_requests', JSON.stringify(saved));
+      } catch (err) {}
+
+      const waText = [
+        `السلام عليكم، أرغب في استئجار وحدة في *السوق العتيق*`,
+        `• رقم الطلب: ${code}`,
+        `• رقم الوحدة: ${selectedUnit.id} (${selectedUnit.type})`,
+        `• المساحة: ${selectedUnit.area}`,
+        `• الإيجار السنوي: ${selectedUnit.priceFormatted} (${selectedUnit.monthlyFormatted})`,
+        `• الاسم / المنشأة: ${name}`,
+        `• رقم الجوال: ${phone}`,
+        `• نوع النشاط: ${activity}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+      const box = document.getElementById('rentSuccessMsg');
+      box.style.display = 'block';
+      box.innerHTML = `تم تجهيز طلبك برقم <strong>${code}</strong> للوحدة <strong>${selectedUnit.id}</strong>.<br />إذا لم يفتح واتساب تلقائياً، <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#1F7A4C;text-decoration:underline;">اضغط هنا لإرسال الرسالة مباشرة لإدارة التأجير</a>.`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    });
+
+    function openTrackModal() {
+      document.getElementById('trackResultMsg').style.display = 'none';
+      document.getElementById('trackModal').classList.add('open');
+    }
+
+    document.getElementById('trackForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('trackInput').value.trim();
+      const box = document.getElementById('trackResultMsg');
+      box.style.display = 'block';
+
+      let foundReq = null;
+      try {
+        const saved = JSON.parse(localStorage.getItem('souq_requests') || '[]');
+        foundReq = saved.find((r) => r.code.toLowerCase() === q.toLowerCase() || r.phone === q);
+      } catch (err) {}
+
+      if (foundReq) {
+        box.innerHTML = `رقم الطلب: <strong>${foundReq.code}</strong> · الوحدة: <strong>${foundReq.unitId}</strong><br />الحالة: <strong>تم الإرسال عبر واتساب الإدارة وبانتظار التواصل للمعاينة</strong> (<a href="https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('متابعة طلب الاستئجار رقم ' + foundReq.code)}" target="_blank" rel="noopener noreferrer" style="color:#1F7A4C;">تواصل الآن</a>).`;
+      } else {
+        box.innerHTML = `المرجع المدخل: <strong>${q}</strong><br />للاستفسار الفوري عن حالة طلبك تواصل مباشرة مع إدارة التأجير عبر <a href="https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('استفسار عن حالة طلب الاستئجار: ' + q)}" target="_blank" rel="noopener noreferrer" style="color:#1F7A4C;">واتساب الإدارة (0558823095)</a>.`;
+      }
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      });
+    });
+
+    // دعم فتح وحدة مباشرة من الرابط (#unit=...)
+    const hashMatch = window.location.hash.match(/^#unit=(.+)$/i);
+    if (hashMatch) {
+      const targetUnit = units.find((u) => u.id.toLowerCase() === decodeURIComponent(hashMatch[1]).toLowerCase());
+      if (targetUnit) selectedUnit = targetUnit;
+    }
+
+    updateMarketStatusBar();
+    updateCounts();
+    updateSidebar(selectedUnit);
+    renderMap();
+  </script>
+</body>
+</html>
